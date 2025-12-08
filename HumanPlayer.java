@@ -12,17 +12,18 @@ public class HumanPlayer implements Player {
     }
 
     @Override
-    public void setNextPlayer(Player nextPlayer) {
-        this.nextPlayer = nextPlayer;
-    }
-
-    @Override
     public void takeTurn(Board board, Referee referee) {
         referee.getBoardPane().setOnMouseClicked((MouseEvent e) -> {
             int[] pos = board.getSquareLocation(e.getX(), e.getY());
+
+
             if (pos != null) {
-                referee.placePiece(pos[0], pos[1]);
-            }
+                boolean piecePlaced = referee.placePiece(pos[0], pos[1]);
+                //removes the mouse clicked sensor so the human players can only move on their turn (figure out later)
+                //if (piecePlaced) {
+                    //referee.getBoardPane().setOnMouseClicked(null);
+                }
+            //}
         });
     }
 
@@ -30,7 +31,10 @@ public class HumanPlayer implements Player {
     public int getColor() {
         return this.color;
     }
-
+    @Override
+    public void setNextPlayer(Player nextPlayer) {
+        this.nextPlayer = nextPlayer;
+    }
     @Override
     public Player getNextPlayer() {
         return this.nextPlayer;

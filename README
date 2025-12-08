@@ -1,0 +1,11 @@
+Othello ReadMe
+
+Overview:
+
+Design Choices: - putting recursion in the board (checking valid moves, flipping pieces), because it is better design
+
+Known Bugs:
+
+Extra Credit:
+
+Hours:

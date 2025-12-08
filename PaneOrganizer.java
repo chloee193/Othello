@@ -36,20 +36,20 @@ public class PaneOrganizer {
 
         // makes score label
         this.scoreLabel = new Label("Black Score: 2   White Score: 2");
-        this.scoreLabel.setLayoutX(Constants.SQUARE_WIDTH * 10);
-        this.scoreLabel.setLayoutY(Constants.SQUARE_WIDTH * 2);
+        this.scoreLabel.setLayoutX(Constants.SQUARE_WIDTH * 10.5);
+        this.scoreLabel.setLayoutY(Constants.SQUARE_WIDTH * 5);
         this.borderPane.getChildren().add(this.scoreLabel);
 
         this.board = new Board(this.boardPane);
         this.game = new Game(this.board, this.boardPane, this.scoreLabel);
 
-        this.setupGame = new SetupGame(board, boardPane, scoreLabel);
+        this.setupGame = new SetupGame(game, board, boardPane, scoreLabel);
         this.setupGame.setPlayers(new HumanPlayer(Constants.WHITE), new HumanPlayer(Constants.BLACK));
+        setupGame.startGame();
         this.controls = new Controls(this.setupGame);
         Pane controlsPane = this.controls.getPane();
         controlsPane.setLayoutX(Constants.SQUARE_WIDTH * 10);
         controlsPane.setLayoutY(0);
-        setupGame.startGame();
 
         this.borderPane.getChildren().add(controlsPane);
         this.root.getChildren().add(this.borderPane);

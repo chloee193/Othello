@@ -13,7 +13,7 @@ public class BoardSquare {
 
     public BoardSquare(double x, double y, double size) {
         this.rectangle = new Rectangle(x, y, size, size);
-        this.rectangle.setFill(Color.GREEN);
+        this.rectangle.setFill(Constants.BOARD_COLOR);
         this.rectangle.setStroke(Color.BLACK);
         this.piece = null; //each spot starts empty without piece
     }

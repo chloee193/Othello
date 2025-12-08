@@ -10,19 +10,19 @@ public class SetupGame {
     private Player whitePlayer;
     private Player blackPlayer;
     private Label scoreLabel;
-    public SetupGame(Board board, Pane boardPane, Label scoreLabel) {
+    private Referee referee;
+    public SetupGame(Game game, Board board, Pane boardPane, Label scoreLabel) {
+        this.game = game;
         this.board = board;
         this.boardPane = boardPane;
         this.scoreLabel = scoreLabel;
-        this.game = new Game(board, boardPane, this.scoreLabel);
     }
 
     public void startGame() {
-        if (whitePlayer == null || blackPlayer == null) {
-            System.out.println("players are null");
+        if (referee != null) {
+            referee.startGame();
         } else {
-            this.game.setPlayers(whitePlayer, blackPlayer);
-            this.game.startGame();
+            System.out.println("ref isn't initialized, set the players and debug");
         }
     }
 
@@ -34,8 +34,9 @@ public class SetupGame {
     public void setPlayers(Player whitePlayer, Player blackPlayer) {
         this.whitePlayer = whitePlayer;
         this.blackPlayer = blackPlayer;
-        this.whitePlayer.setNextPlayer(this.blackPlayer);
-        this.blackPlayer.setNextPlayer(this.whitePlayer);
+        this.referee = new Referee(this.board, this.boardPane, this.scoreLabel);
+        this.referee.setPlayers(whitePlayer, blackPlayer);
+        this.game.setPlayers(whitePlayer, blackPlayer);
     }
 
     public Board getBoard() {

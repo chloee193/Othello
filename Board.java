@@ -4,51 +4,80 @@ import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 
 public class Board {
-
-    private int rows;
-    private int cols;
+    private BoardSquare[][] boardSquares;
     private final Pane boardPane;
-    private final Pieces[][] grid;
-    private boolean blackTurn = true;
-    public Board(int rows, int cols, Pane boardPane) {
-        this.rows = rows;
-        this.cols = cols;
+    public Board(Pane boardPane) {
         this.boardPane = boardPane;
-        this.grid = new Pieces[this.rows][this.cols];
-
+        this.boardSquares = new BoardSquare[Constants.NUM_BOARD_SQUARES][Constants.NUM_BOARD_SQUARES];
+        this.createBoardSquares();
         this.initialPieces();
 
-        boardPane.setOnMouseClicked(event -> {
-            int col = (int) (event.getX() / Constants.SQUARE_WIDTH);
-            int row = (int) (event.getY() / Constants.SQUARE_WIDTH);
+        this.boardPane.setOnMouseClicked(event -> {
+            int[] position = this.getSquareLocation(event.getX(), event.getY());
+            if (position != null) {
+                int row = position[0];
+                int col = position[1];
 
-            if (row >= 0 && row < rows && col >= 0 && col < cols) {
-                placePiece(row, col);
+                if (this.spotEmpty(row,col)) {
+                    this.addPiece(row, col, Color.BLACK);
+                }
             }
         });
     }
 
-    private void placePiece(int row, int col) {
-        if (grid[row][col] == null) {
-            Color color = blackTurn ? Color.BLACK : Color.WHITE;
-            pieceLocation(row, col, color);
-            blackTurn = !blackTurn;
+    private void createBoardSquares() {
+        for (int r = 0; r < 8; r++) {
+            for (int c = 0; c < 8; c++) {
+                BoardSquare square = new BoardSquare(c * Constants.SQUARE_WIDTH,
+                        r * Constants.SQUARE_WIDTH, Constants.SQUARE_WIDTH);
+                this.boardSquares[r][c] = square;
+                this.boardPane.getChildren().add(square.getRectangle());
+            }
         }
     }
 
-    private void pieceLocation(int row, int col, Color color) {
-        grid[row][col] = new Pieces(row, col, boardPane, color, true);
+    public void addPiece(int row, int col, Color color) {
+        Pieces piece = new Pieces(row, col, this.boardPane, color);
+        this.boardSquares[row][col].placePiece(piece);
     }
 
-
-    public Pieces getPiece(int row, int col) {
-        return grid[row][col];
+    // creates the initial 4 pieces
+    public void initialPieces() {
+        this.addPiece(3,3, Color.WHITE);
+        this.addPiece(4,4, Color.WHITE);
+        this.addPiece(3,4, Color.BLACK);
+        this.addPiece(4,3, Color.BLACK);
     }
 
-    private void initialPieces() {
-        this.grid[3][3] = new Pieces(3, 3, boardPane, Color.BLACK, true);
-        this.grid[3][4] = new Pieces(3, 4, boardPane, Color.WHITE, true);
-        this.grid[4][3] = new Pieces(4, 3, boardPane, Color.WHITE, true);
-        this.grid[4][4] = new Pieces(4, 4, boardPane, Color.BLACK, true);
+    public BoardSquare getSquare(int row, int col) {
+        return this.boardSquares[row][col];
+    }
+
+    public boolean spotEmpty(int row, int col) {
+        return this.boardSquares[row][col].getPiece() == null;
+    }
+
+    public int[] getSquareLocation(double x, double y) {
+        int col = (int)(x/Constants.SQUARE_WIDTH);
+        int row = (int)(y/Constants.SQUARE_WIDTH);
+        if (row < 0 || row >= Constants.NUM_BOARD_SQUARES || col < 0 ||
+                col >= Constants.NUM_BOARD_SQUARES) {
+            return null;
+        }
+
+        return new int[]{row, col};
+    }
+
+    public int countScore(Color color) {
+        int score = 0;
+        for (int r = 0; r < Constants.NUM_BOARD_SQUARES; r++) {
+            for (int c = 0; c < Constants.NUM_BOARD_SQUARES; c++) {
+                BoardSquare square = this.boardSquares[r][c];
+                if (square.getPiece() != null && square.getPiece().getColor() == color) {
+                    score++;
+                }
+            }
+        }
+        return score;
     }
 }

@@ -18,12 +18,11 @@ public class App extends Application {
     @Override
     public void start(Stage stage) {
         // Create top-level object, set up the scene, and show the stage here.
-        othello.PaneOrganizer organizer = new PaneOrganizer();
+        PaneOrganizer organizer = new PaneOrganizer();
         Scene scene = new Scene(organizer.getRoot(), Constants.SCENE_HEIGHT + 250, Constants.SCENE_HEIGHT);
         stage.setScene(scene);
         stage.setTitle("Othello");
         stage.show();
-
     }
 
     /*

@@ -2,6 +2,7 @@ package othello;
 
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
+import javafx.scene.paint.Color;
 
 public class HumanPlayer implements Player {
     private Player nextPlayer;
@@ -16,14 +17,15 @@ public class HumanPlayer implements Player {
         referee.getBoardPane().setOnMouseClicked((MouseEvent e) -> {
             int[] pos = board.getSquareLocation(e.getX(), e.getY());
 
-
             if (pos != null) {
-                boolean piecePlaced = referee.placePiece(pos[0], pos[1]);
-                //removes the mouse clicked sensor so the human players can only move on their turn (figure out later)
-                //if (piecePlaced) {
-                    //referee.getBoardPane().setOnMouseClicked(null);
+                boolean piecePlaced = board.placePiece(pos[0], pos[1], numToColor(color));
+                if (piecePlaced) {
+                    referee.getBoardPane().setOnMouseClicked(null);
+                    referee.updateScore();
+                    referee.nextTurn();
                 }
-            //}
+
+            }
         });
     }
 
@@ -31,6 +33,7 @@ public class HumanPlayer implements Player {
     public int getColor() {
         return this.color;
     }
+
     @Override
     public void setNextPlayer(Player nextPlayer) {
         this.nextPlayer = nextPlayer;
@@ -38,5 +41,9 @@ public class HumanPlayer implements Player {
     @Override
     public Player getNextPlayer() {
         return this.nextPlayer;
+    }
+
+    private Color numToColor(int color) {
+        return (color == Constants.BLACK) ? Color.BLACK : Color.WHITE;
     }
 }

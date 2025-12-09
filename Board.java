@@ -3,6 +3,8 @@ package othello;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 
+import java.util.ArrayList;
+
 public class Board {
     private BoardSquare[][] boardSquares;
     private final Pane boardPane;
@@ -11,23 +13,11 @@ public class Board {
         this.boardSquares = new BoardSquare[Constants.NUM_BOARD_SQUARES][Constants.NUM_BOARD_SQUARES];
         this.createBoardSquares();
         this.initialPieces();
-
-        this.boardPane.setOnMouseClicked(event -> {
-            int[] position = this.getSquareLocation(event.getX(), event.getY());
-            if (position != null) {
-                int row = position[0];
-                int col = position[1];
-
-                if (this.spotEmpty(row,col)) {
-                    this.addPiece(row, col, Color.BLACK);
-                }
-            }
-        });
     }
 
     private void createBoardSquares() {
-        for (int r = 0; r < 8; r++) {
-            for (int c = 0; c < 8; c++) {
+        for (int r = 0; r < Constants.NUM_BOARD_SQUARES; r++) {
+            for (int c = 0; c < Constants.NUM_BOARD_SQUARES; c++) {
                 BoardSquare square = new BoardSquare(c * Constants.SQUARE_WIDTH,
                         r * Constants.SQUARE_WIDTH, Constants.SQUARE_WIDTH);
                 this.boardSquares[r][c] = square;
@@ -39,6 +29,13 @@ public class Board {
     public void addPiece(int row, int col, Color color) {
         Pieces piece = new Pieces(row, col, this.boardPane, color);
         this.boardSquares[row][col].placePiece(piece);
+    }
+
+    public boolean placePiece(int row, int col, Color color) {
+        if (!this.checkValidMove(row, col, color)) return false;
+        addPiece(row, col, color);
+        flipPieces(row, col, color);
+        return true;
     }
 
     // creates the initial 4 pieces
@@ -68,6 +65,64 @@ public class Board {
         return new int[]{row, col};
     }
 
+    public boolean checkValidMove(int row, int col, Color color) {
+        if (!spotEmpty(row, col)) return false;
+
+        Color opponentColor = (color == Color.BLACK) ? Color.WHITE : Color.BLACK;
+        int[][] directions = {{0, 1}, {0, -1}, {1, 0}, {-1, 0}, {1, 1}, {1, -1}, {-1, 1}, {-1, -1}};
+        for (int[] direction : directions) {
+            int r = row + direction[0];
+            int c = col + direction[1];
+            boolean opponentPiecesBetween = false;
+
+            while (r >= 0 && r < Constants.NUM_BOARD_SQUARES && c >= 0 && c < Constants.NUM_BOARD_SQUARES) {
+                if (getSquare(r, c).getPiece() == null) break;
+                Color pieceColor = getSquare(r, c).getPiece().getColor();
+                if (pieceColor == opponentColor) {
+                    opponentPiecesBetween = true;
+                } else if (getSquare(r, c).getPiece().getColor() == color) {
+                    if (opponentPiecesBetween) return true;
+                    else break;
+                } else {
+                    break; // check if this is necessary
+                }
+                r += direction[0];
+                c += direction[1];
+            }
+        }
+        return false;
+    }
+
+     private void flipPieces(int row, int col, Color color) {
+        Color opponentColor = (color == Color.BLACK) ? Color.WHITE : Color.BLACK;
+        int[][] directions = {{0, 1}, {0, -1}, {1, 0}, {-1, 0}, {1, 1}, {1, -1}, {-1, 1}, {-1, -1}};
+        for (int[] direction : directions) {
+            int r = row + direction[0];
+            int c = col + direction[1];
+            boolean opponentPiecesBetween = false;
+            ArrayList<BoardSquare> piecesToBeFlipped = new ArrayList<>();
+
+            while (r >= 0 && r < Constants.NUM_BOARD_SQUARES && c >= 0 && c < Constants.NUM_BOARD_SQUARES) {
+                BoardSquare square = getSquare(r, c);
+                if (square.getPiece() == null) break;
+
+                Color pieceColor = square.getPiece().getColor();
+                if (pieceColor == opponentColor) {
+                    piecesToBeFlipped.add(square);
+                } else if (pieceColor == color) {
+                    for (BoardSquare toFlip : piecesToBeFlipped) {
+                        toFlip.getPiece().setColor(color);
+                    }
+                    break;
+                } else {
+                    break;
+                }
+                r += direction[0];
+                c += direction[1];
+            }
+        }
+    }
+
     public int countScore(Color color) {
         int score = 0;
         for (int r = 0; r < Constants.NUM_BOARD_SQUARES; r++) {
@@ -79,5 +134,17 @@ public class Board {
             }
         }
         return score;
+    }
+
+    public void showValidMoves(Color currentPlayerColor, Color highlightColor) {
+        for (int r = 0; r < Constants.NUM_BOARD_SQUARES; r++) {
+            for (int c = 0; c < Constants.NUM_BOARD_SQUARES; c++) {
+                if (!checkValidMove(r, c, currentPlayerColor)) {
+                    getSquare(r, c).getRectangle().setFill(Constants.BOARD_COLOR);
+                } else {
+                    getSquare(r, c).getRectangle().setFill(highlightColor);
+                }
+            }
+        }
     }
 }

@@ -43,8 +43,8 @@ public class ComputerPlayer implements Player {
     public boolean isHumanPlayer() { return false;}
 
     public Move getBestMove(Board board, int intelligenceLevel, int currentPlayerColor) {
-        if (intelligenceLevel == 0 || gameOver(board)) {
-            int value = boardEval(board, currentPlayerColor);
+        if (intelligenceLevel == 0 || this.gameOver(board)) {
+            int value = this.boardEval(board, currentPlayerColor);
             return new Move(-1, -1, value);
         }
 
@@ -52,9 +52,9 @@ public class ComputerPlayer implements Player {
         int opponentInt = (currentPlayerColor == Constants.BLACK) ? Constants.WHITE :
                 Constants.BLACK;
 
-        List<Move> possibleMoves = getValidMoves(board, currentPlayerColor);
+        List<Move> possibleMoves = this.getValidMoves(board, currentPlayerColor);
         if (possibleMoves.isEmpty()) {
-            Move opponentBest = getBestMove(board, intelligenceLevel -1, opponentInt);
+            Move opponentBest = this.getBestMove(board, intelligenceLevel -1, opponentInt);
             return new Move(-1, -1, -opponentBest.getValue());
         }
 
@@ -64,8 +64,8 @@ public class ComputerPlayer implements Player {
             Board copyBoard = this.copyBoard(board);
             copyBoard.placePiece(move.getRow(), move.getCol(), currentColor);
 
-            Move oppBestMove = getBestMove(copyBoard, intelligenceLevel-1, opponentInt);
-            int moveValue = boardEval(copyBoard, currentPlayerColor) - oppBestMove.getValue();
+            Move oppBestMove = this.getBestMove(copyBoard, intelligenceLevel-1, opponentInt);
+            int moveValue = this.boardEval(copyBoard, currentPlayerColor) - oppBestMove.getValue();
 
             if (moveValue > bestMove.getValue()) {
                 bestMove = new Move(move.getRow(), move.getCol(), moveValue);
@@ -127,9 +127,10 @@ public class ComputerPlayer implements Player {
     }
 
     public int boardEval(Board board, int colorInt) {
-        Color playerColor = numToColor(colorInt);
+        Color playerColor = this.numToColor(colorInt);
         Color oppColor = (playerColor == Color.BLACK) ? Color.WHITE : Color.BLACK;
         int scoreSum = 0;
+
         for (int r = 0; r < Constants.NUM_BOARD_SQUARES; r++) {
             for (int c = 0; c < Constants.NUM_BOARD_SQUARES; c++) {
                 if (!board.spotEmpty(r, c)) {

@@ -11,7 +11,6 @@ public class Game {
     private Label playerLabel;
     public Game(Board board, Pane boardPane, Label scoreLabel, Label playerLabel) {
         this.board = board;
-        this.playerLabel = new Label("Currently: White Turn");
 
         this.referee = new Referee(board, boardPane, scoreLabel, playerLabel);
     }

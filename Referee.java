@@ -62,9 +62,14 @@ public class Referee {
         this.scoreLabel.setText("Black Score: " + blackScore + "   White Score: " + whiteScore);
     }
 
+    /**
+     * The updatePlayerLabel method returns what the next player color is going to be, so it can be
+     * displayed on the Player label
+     */
     private void updatePlayerLabel() {
-        String playerName = (currentPlayer.getColor() == Constants.BLACK) ? "Black" : "White";
-        this.playerLabel.setText("Currently: " + playerName + " Turn");
+        //nextPlayerName is White when the color is black because this method is called in moveOver
+        String nextPlayerName = (this.currentPlayer.getColor() == Constants.BLACK) ? "White" : "Black";
+        this.playerLabel.setText("Currently: " + nextPlayerName + " Turn");
     }
 
     private Color getCurrentColor() {
@@ -83,7 +88,7 @@ public class Referee {
         if (!this.movesPossible(this.currentPlayerColor)) {
             this.nextPlayer();
             if (!this.movesPossible(this.currentPlayerColor)) {
-                //gameOver();
+                this.gameOver();
                 return;
             }
         }
@@ -91,6 +96,20 @@ public class Referee {
         this.playTimeline = new Timeline(new KeyFrame(Duration.millis(250), e -> this.toNextTurn()));
         this.playTimeline.setCycleCount(1);
         this.playTimeline.play();
+    }
+
+    private void gameOver() {
+        String gameWinner;
+        if (this.playTimeline != null) { this.playTimeline.stop();}
+        int finalWhiteScore = this.board.countScore(Color.WHITE);
+        int finalBlackScore = this.board.countScore(Color.BLACK);
+        if (finalWhiteScore > finalBlackScore) {
+            gameWinner = "White Wins!";
+        } else if (finalBlackScore > finalWhiteScore) {
+            gameWinner = "Black Wins!";
+        } else { gameWinner = "Tie!";}
+        this.playerLabel.setText(gameWinner);
+        this.board.erasePossibleMoves();
     }
 
     private boolean movesPossible(int currentPlayerColor) {

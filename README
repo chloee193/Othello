@@ -3,6 +3,8 @@ Othello ReadMe
 Overview:
 
 Design Choices: - putting recursion in the board (checking valid moves, flipping pieces), because it is better design
+- Because the timeline's only job is to delay the movements of the computer to make it visible to
+the player, I put it in the ComputerPlayer class for it to be in charge of it's own turn timing.
 
 Known Bugs:
 

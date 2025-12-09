@@ -1,8 +1,5 @@
 package othello;
 
-import javafx.scene.control.Label;
-import javafx.scene.layout.Pane;
-
 public class SetupGame {
     private Game game;
     private Player whitePlayer;

@@ -176,7 +176,7 @@ public class Controls {
   /* TODO: Fill out this handle method once you have figured out how to reset the game.
       This will most likely not be done until after you have implemented turn-taking and score-keeping */
     public void resetHandler(ActionEvent e){
-      game.resetGame();
+      this.game.resetGame();
     }
 
 

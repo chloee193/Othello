@@ -1,7 +1,10 @@
 package othello;
 
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
+import javafx.util.Duration;
 
 import java.util.ArrayList;
 
@@ -41,7 +44,7 @@ public class ComputerPlayer implements Player {
     }
 
     public Move getBestMove(Board board, int intelligenceLevel, int currentPlayerColor) {
-        ArrayList<Move> possibleMoves = getValidMoves(board, currentPlayerColor);
+        ArrayList<Move> possibleMoves = this.getValidMoves(board, currentPlayerColor);
         if (possibleMoves.isEmpty()) {
             return new Move(-1, -1, (intelligenceLevel == 1) ? Integer.MIN_VALUE : 0);
         }
@@ -50,15 +53,15 @@ public class ComputerPlayer implements Player {
         int bestValue = Integer.MIN_VALUE;
 
         for (Move move : possibleMoves) {
-            Board copyBoard = copyBoard(board);
-            copyBoard.placePiece(move.getRow(), move.getCol(), numToColor(currentPlayerColor));
+            Board copyBoard = this.copyBoard(board);
+            copyBoard.placePiece(move.getRow(), move.getCol(), this.numToColor(currentPlayerColor));
 
             int moveValue;
             if (intelligenceLevel == 1) {
-                moveValue = boardEval(copyBoard, numToColor(currentPlayerColor));
+                moveValue = this.boardEval(copyBoard, this.numToColor(currentPlayerColor));
             } else {
                 int opponentsColor = (currentPlayerColor == Constants.BLACK) ? Constants.WHITE : Constants.BLACK;
-                Move opponentBestMove = getBestMove(copyBoard, intelligenceLevel - 1, opponentsColor);
+                Move opponentBestMove = this.getBestMove(copyBoard, intelligenceLevel - 1, opponentsColor);
                 moveValue = -opponentBestMove.getValue();
             }
 
@@ -96,7 +99,7 @@ public class ComputerPlayer implements Player {
      */
     private ArrayList<Move> getValidMoves(Board board, int playerColor) {
         ArrayList<Move> possibleMoves = new ArrayList<>();
-        Color color = numToColor(playerColor);
+        Color color = this.numToColor(playerColor);
 
         for (int r = 0; r < Constants.NUM_BOARD_SQUARES; r++) {
             for (int c = 0; c < Constants.NUM_BOARD_SQUARES; c++) {

@@ -40,6 +40,7 @@ public class Referee {
     }
 
     private void toNextTurn() {
+        if (playTimeline != null) { playTimeline.stop();}
         board.showValidMoves(getCurrentColor(), Constants.VALID_MOVE_COLOR);
         currentPlayer.takeTurn(board, this);
     }
@@ -86,8 +87,6 @@ public class Referee {
             }
         }
 
-        if (playTimeline != null) { playTimeline.stop();}
-
         playTimeline = new Timeline(new KeyFrame(Duration.millis(250), e -> toNextTurn()));
         playTimeline.setCycleCount(1);
         playTimeline.play();
@@ -103,5 +102,13 @@ public class Referee {
         }
 
         return false;
+    }
+
+    public void stopGame() {
+        if (playTimeline != null) {
+            playTimeline.stop();
+        }
+
+        currentPlayer = null;
     }
 }

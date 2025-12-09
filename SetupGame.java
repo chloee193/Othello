@@ -16,6 +16,7 @@ public class SetupGame {
         this.board = board;
         this.boardPane = boardPane;
         this.scoreLabel = scoreLabel;
+        this.referee = new Referee(board, boardPane, scoreLabel);
     }
 
     public void startGame() {
@@ -27,6 +28,7 @@ public class SetupGame {
     }
 
     public void setPlayers(Player whitePlayer, Player blackPlayer) {
+        referee.stopGame();
         this.whitePlayer = whitePlayer;
         this.blackPlayer = blackPlayer;
         this.referee = new Referee(this.board, this.boardPane, this.scoreLabel);

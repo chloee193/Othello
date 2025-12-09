@@ -8,9 +8,12 @@ public class Game {
     private Player blackPlayer;
     private Board board;
     private Referee referee;
-    public Game(Board board, Pane boardPane, Label scoreLabel) {
+    private Label playerLabel;
+    public Game(Board board, Pane boardPane, Label scoreLabel, Label playerLabel) {
         this.board = board;
-        this.referee = new Referee(board, boardPane, scoreLabel);
+        this.playerLabel = new Label("Currently: White Turn");
+
+        this.referee = new Referee(board, boardPane, scoreLabel, playerLabel);
     }
 
     public void startGame() {

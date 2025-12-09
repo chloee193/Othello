@@ -10,6 +10,7 @@ import javafx.util.Duration;
 public class Referee {
     private Board board;
     private Label scoreLabel;
+    private Label playerLabel;
     private Pane boardPane;
     private Player whitePlayer;
     private Player blackPlayer;
@@ -17,10 +18,11 @@ public class Referee {
     private int currentPlayerColor; //0 is white, 1 is black
     private Timeline playTimeline;
 
-    public Referee(Board board, Pane boardPane, Label scoreLabel) {
+    public Referee(Board board, Pane boardPane, Label scoreLabel, Label playerLabel) {
         this.board = board;
         this.boardPane = boardPane;
         this.scoreLabel = scoreLabel;
+        this.playerLabel = playerLabel;
     }
 
     public void setPlayers(Player whitePlayer, Player blackPlayer) {
@@ -54,10 +56,15 @@ public class Referee {
         this.toNextTurn();
     }
 
-    public void updateScore() {
+    private void updateScore() {
         int blackScore = this.board.countScore(Color.BLACK);
         int whiteScore = this.board.countScore(Color.WHITE);
         this.scoreLabel.setText("Black Score: " + blackScore + "   White Score: " + whiteScore);
+    }
+
+    private void updatePlayerLabel() {
+        String playerName = (currentPlayer.getColor() == Constants.BLACK) ? "Black" : "White";
+        this.playerLabel.setText("Currently: " + playerName + " Turn");
     }
 
     private Color getCurrentColor() {
@@ -70,6 +77,7 @@ public class Referee {
 
     public void moveOver() {
         this.updateScore();
+        this.updatePlayerLabel();
         this.nextPlayer();
 
         if (!this.movesPossible(this.currentPlayerColor)) {

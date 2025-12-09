@@ -7,6 +7,7 @@ import javafx.scene.paint.Color;
 import javafx.util.Duration;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class ComputerPlayer implements Player {
     private int color;
@@ -42,67 +43,38 @@ public class ComputerPlayer implements Player {
     public boolean isHumanPlayer() { return false;}
 
     public Move getBestMove(Board board, int intelligenceLevel, int currentPlayerColor) {
+        if (intelligenceLevel == 0 || gameOver(board)) {
+            int value = boardEval(board, currentPlayerColor);
+            return new Move(-1, -1, value);
+        }
+
         Color currentColor = this.numToColor(currentPlayerColor);
         int opponentInt = (currentPlayerColor == Constants.BLACK) ? Constants.WHITE :
                 Constants.BLACK;
-        Color opponentColor = numToColor(opponentInt);
 
-        if (gameOver(board)) {
-            int currentPlayerScore = board.countScore(currentColor);
-            int oppPlayerScore = board.countScore(opponentColor);
-
-            if (currentPlayerScore > oppPlayerScore) return new Move(-1, -1,
-                    Constants.HIGH_VALUE_MOVE);
-            if (oppPlayerScore > currentPlayerScore) return new Move(-1, -1,
-                    Constants.LOW_VALUE_MOVE);
-            return new Move(-1, -1, 0);
-        }
-
-        ArrayList<Move> possibleMoves = this.getValidMoves(board, currentPlayerColor);
-
+        List<Move> possibleMoves = getValidMoves(board, currentPlayerColor);
         if (possibleMoves.isEmpty()) {
-            Move oppsMove = getBestMove(board, 1, opponentInt);
-            int oppsValue = (oppsMove.getRow() != -1) ? oppsMove.getValue() : 0;
-            return new Move(-1, -1, -oppsValue);
+            Move opponentBest = getBestMove(board, intelligenceLevel -1, opponentInt);
+            return new Move(-1, -1, -opponentBest.getValue());
         }
 
-        Move bestMove = new Move(-1, -1, Integer.MIN_VALUE);
+        Move bestMove = new Move(-1, -1, Constants.LOW_VALUE_MOVE);
 
         for (Move move : possibleMoves) {
             Board copyBoard = this.copyBoard(board);
             copyBoard.placePiece(move.getRow(), move.getCol(), currentColor);
 
-            int moveValue;
+            Move oppBestMove = getBestMove(copyBoard, intelligenceLevel-1, opponentInt);
+            int moveValue = boardEval(copyBoard, currentPlayerColor) - oppBestMove.getValue();
 
-            if (intelligenceLevel == 1) {
-                moveValue = boardEval(copyBoard, currentColor);
-            } else if (intelligenceLevel == 2) {
-                Move oppsBestMove = getBestMove(copyBoard, 1, opponentInt);
-                moveValue = boardEval(copyBoard, currentColor) -oppsBestMove.getValue(); }
-                 else  { //intelligenceLevel 3
-                    Move oppsBestMove = getBestMove(copyBoard, 1, opponentInt);
-                    if (oppsBestMove.getRow() != -1 && oppsBestMove.getCol() != -1) {
-                        copyBoard.placePiece(oppsBestMove.getRow(), oppsBestMove.getCol(),
-                            opponentColor);
-                    }
-
-                    ArrayList<Move> thirdMove = getValidMoves(copyBoard, currentPlayerColor);
-                    int nextMoveValue = 0; // stores value of third move
-                    if (!thirdMove.isEmpty()) {
-                        Move nextBestMove = getBestMove(copyBoard, 1,
-                                currentPlayerColor);
-                        nextMoveValue = Constants.BOARD_WEIGHTS[nextBestMove.getRow()]
-                                [nextBestMove.getCol()];
-                    }
-                    moveValue = boardEval(copyBoard, currentColor) -
-                            ((oppsBestMove != null) ? oppsBestMove.getValue() : 0) + nextMoveValue;
-                }
             if (moveValue > bestMove.getValue()) {
-                bestMove = new Move(move.getRow(), move.getCol(),moveValue);
+                bestMove = new Move(move.getRow(), move.getCol(), moveValue);
             }
         }
         return bestMove;
     }
+
+
 
     private Board copyBoard(Board board) {
         Pane copyPane = new Pane();
@@ -154,13 +126,17 @@ public class ComputerPlayer implements Player {
         return (!blackMoveExists && !whiteMoveExists);
     }
 
-    public int boardEval(Board board, Color playerColor) {
+    public int boardEval(Board board, int colorInt) {
+        Color playerColor = numToColor(colorInt);
+        Color oppColor = (playerColor == Color.BLACK) ? Color.WHITE : Color.BLACK;
         int scoreSum = 0;
         for (int r = 0; r < Constants.NUM_BOARD_SQUARES; r++) {
             for (int c = 0; c < Constants.NUM_BOARD_SQUARES; c++) {
-                if (board.getSquare(r, c).getPiece() != null &&
-                        board.getSquare(r, c).getPiece().getColor() == playerColor) {
-                    scoreSum += Constants.BOARD_WEIGHTS[r][c];
+                if (!board.spotEmpty(r, c)) {
+                    Color pieceColor = board.getSquare(r, c).getPiece().getColor();
+                    int value = Constants.BOARD_WEIGHTS[r][c];
+                    if (pieceColor == playerColor) scoreSum += value;
+                    else scoreSum -= value;
                 }
             }
         }

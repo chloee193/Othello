@@ -1,17 +1,13 @@
 package othello;
 
-import javafx.animation.KeyFrame;
-import javafx.animation.Timeline;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
-import javafx.util.Duration;
-
 import java.util.ArrayList;
 import java.util.List;
 
 public class ComputerPlayer implements Player {
-    private int color;
-    private int level; // 0 for human, 123 for computer
+    private final int color;
+    private final int level; // 0 for human, 1-3 for computer
     private Player nextPlayer;
 
     public ComputerPlayer(int color, int level) {
@@ -27,7 +23,7 @@ public class ComputerPlayer implements Player {
             board.placePiece(bestMove.getRow(), bestMove.getCol(), this.numToColor(this.color));
         }
 
-        referee.moveOver();
+        referee.toNextTurn();
     }
 
     @Override
@@ -65,7 +61,7 @@ public class ComputerPlayer implements Player {
             copyBoard.placePiece(move.getRow(), move.getCol(), currentColor);
 
             Move oppBestMove = this.getBestMove(copyBoard, intelligenceLevel-1, opponentInt);
-            int moveValue = this.boardEval(copyBoard, currentPlayerColor) - oppBestMove.getValue();
+            int moveValue = - oppBestMove.getValue();
 
             if (moveValue > bestMove.getValue()) {
                 bestMove = new Move(move.getRow(), move.getCol(), moveValue);
@@ -82,7 +78,7 @@ public class ComputerPlayer implements Player {
         for (int r = 0; r < Constants.NUM_BOARD_SQUARES; r++) {
             for (int c = 0; c < Constants.NUM_BOARD_SQUARES; c++) {
                 if (!board.spotEmpty(r, c)) {
-                    Color color = board.getSquare(r, c).getPiece().getColor();
+                    Color color = board.getSquare(r, c).getPieceColor();
                     copyBoard.addPiece(r, c, color);
                 }
             }
@@ -128,13 +124,12 @@ public class ComputerPlayer implements Player {
 
     public int boardEval(Board board, int colorInt) {
         Color playerColor = this.numToColor(colorInt);
-        Color oppColor = (playerColor == Color.BLACK) ? Color.WHITE : Color.BLACK;
         int scoreSum = 0;
 
         for (int r = 0; r < Constants.NUM_BOARD_SQUARES; r++) {
             for (int c = 0; c < Constants.NUM_BOARD_SQUARES; c++) {
                 if (!board.spotEmpty(r, c)) {
-                    Color pieceColor = board.getSquare(r, c).getPiece().getColor();
+                    Color pieceColor = board.getSquare(r, c).getPieceColor();
                     int value = Constants.BOARD_WEIGHTS[r][c];
                     if (pieceColor == playerColor) scoreSum += value;
                     else scoreSum -= value;

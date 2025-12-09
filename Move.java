@@ -1,13 +1,9 @@
 package othello;
 
-import javafx.scene.paint.Color;
-
 public class Move {
-    private int row;
-    private int col;
+    private final int row;
+    private final int col;
     private int value;
-    private Board board;
-    private Color playerColor;
     public Move(int row, int col, int value) {
         this.row = row;
         this.col = col;

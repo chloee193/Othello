@@ -2,11 +2,9 @@ package othello;
 
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
-import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.ToggleGroup;
@@ -21,9 +19,9 @@ import javafx.scene.layout.VBox;
  */
 public class Controls {
 
-  private SetupGame game;
+  private final SetupGame game;
 
-  private VBox controlsPane;
+  private final VBox controlsPane;
 
   // Arrays for player buttons. Each button is checked to see if it is
   // selected when the user starts each game.
@@ -38,14 +36,15 @@ public class Controls {
     this.controlsPane.setAlignment(Pos.CENTER);
 
     this.setupInstructions();
-    /* TODO: Add score & turn labels. These should be contained in whatever class is controlling turn-taking, but
+    /* TODO: Add score & turn labels. These should be contained in whatever class is controlling
+        turn-taking, but
         be sure to add them to the this.controlsPane here!  */
 
     this.setupMenu();
     this.setupGameButtons();
   }
 
-  // TODO: Be sure to use this method to add the control pane to the this.root pane in Pane Organizer
+  // TODO:Be sure to use this method to add the control pane to the this.root pane in Pane Organizer
   public Pane getPane() {
     return this.controlsPane;
   }
@@ -76,7 +75,7 @@ public class Controls {
    */
   private VBox playerMenu(int player) {
     VBox playerMenu = new VBox();
-    playerMenu.setPrefWidth(Constants.CONTROLS_PANE_WIDTH / 2);
+    playerMenu.setPrefWidth((float) Constants.CONTROLS_PANE_WIDTH / 2);
     playerMenu.setSpacing(10);
     playerMenu.setAlignment(Pos.CENTER);
 
@@ -159,22 +158,25 @@ public class Controls {
       Player whitePlayer;
       Player blackPlayer;
 
-      whitePlayer = (whitePlayerMode == 0) ? new HumanPlayer(Constants.WHITE) : new ComputerPlayer(Constants.WHITE, whitePlayerMode);
-      blackPlayer = (blackPlayerMode == 0) ? new HumanPlayer(Constants.BLACK) : new ComputerPlayer(Constants.BLACK, blackPlayerMode);
+      whitePlayer = (whitePlayerMode == 0) ? new HumanPlayer(Constants.WHITE) :
+              new ComputerPlayer(Constants.WHITE, whitePlayerMode);
+      blackPlayer = (blackPlayerMode == 0) ? new HumanPlayer(Constants.BLACK) :
+              new ComputerPlayer(Constants.BLACK, blackPlayerMode);
 
       this.game.startGame(whitePlayer, blackPlayer);
-
-      /* TODO: Set the Game's players, which starts the game. whitePlayerMode and blackPlayerMode store the modes of
-          the players, where 0 is HumanPlayer, and 1-3 are levels 1-3 of ComputerPlayer respectively. We also provide
-          whitePlayerDeterministic and blackPlayerDeterministic which stores whether the players should be
-          deterministic or not, but feel free to ignore these unless you are doing the deterministic Bells&Whistles.
-          You should have a method in the game class that sets the players of the game, and then call this method here
-          with the information we provided! */
+      /* TODO: Set the Game's players, which starts the game. whitePlayerMode and blackPlayerMode
+          store the modes of the players, where 0 is HumanPlayer, and 1-3 are levels 1-3 of
+          ComputerPlayer respectively. We also provide whitePlayerDeterministic and
+          blackPlayerDeterministic which stores whether the players should be deterministic or not,
+          but feel free to ignore these unless you are doing the deterministic Bells&Whistles. You
+          should have a method in the game class that sets the players of the game, and then call
+          this method here with the information we provided! */
 
   }
 
   /* TODO: Fill out this handle method once you have figured out how to reset the game.
-      This will most likely not be done until after you have implemented turn-taking and score-keeping */
+      This will most likely not be done until after you have implemented turn-taking and
+      score-keeping */
     public void resetHandler(ActionEvent e){
       this.game.resetGame();
     }

@@ -8,14 +8,13 @@ import javafx.scene.paint.Color;
 import javafx.util.Duration;
 
 public class Referee {
-    private Board board;
-    private Label scoreLabel;
-    private Label playerLabel;
-    private Pane boardPane;
+    private final Board board;
+    private final Label scoreLabel;
+    private final Label playerLabel;
+    private final Pane boardPane;
     private Player whitePlayer;
     private Player blackPlayer;
     private Player currentPlayer;
-    private int currentPlayerColor; //0 is white, 1 is black
     private Timeline playTimeline;
 
     public Referee(Board board, Pane boardPane, Label scoreLabel, Label playerLabel) {
@@ -32,27 +31,35 @@ public class Referee {
         this.blackPlayer.setNextPlayer(whitePlayer);
     }
 
+    public void toNextTurn() {
+        if (this.playTimeline != null) {
+            this.playTimeline.stop();
+            this.playTimeline = null;
+        }
+        this.updateForTurn();
+        this.checkAvailableMoves();
 
-    private void toNextTurn() {
-        if (this.playTimeline != null) { this.playTimeline.stop();}
+        //erases any previous highlights, helpful for if the reset button is hit
         this.board.erasePossibleMoves();
-        if (this.currentPlayer.isHumanPlayer()) { this.highlightPossibleMoves();}
-        this.currentPlayer.takeTurn(this.board, this);
+        if (this.currentPlayer.isHumanPlayer()) {
+            this.highlightPossibleMoves();
+            this.currentPlayer.takeTurn(this.board, this);
+
+        } else {
+            this.playTimeline = new Timeline(new KeyFrame(Duration.millis(Constants.TIMELINE_MILLIS), e -> {
+                this.currentPlayer.takeTurn(this.board, this);
+            }));
+            this.playTimeline.setCycleCount(1);
+            this.playTimeline.play();
+        }
     }
 
     private void nextPlayer() {
-        if (this.currentPlayerColor == Constants.BLACK) {
-            this.currentPlayer = this.whitePlayer;
-            this.currentPlayerColor = Constants.WHITE;
-        } else {
-            this.currentPlayer = this.blackPlayer;
-            this.currentPlayerColor = Constants.BLACK;
-        }
+        this.currentPlayer = this.currentPlayer.getNextPlayer();
     }
 
     public void startGame() {
         this.currentPlayer = this.whitePlayer;
-        this.currentPlayerColor = Constants.WHITE;
         this.toNextTurn();
     }
 
@@ -73,29 +80,11 @@ public class Referee {
     }
 
     private Color getCurrentColor() {
-        return (this.currentPlayerColor == Constants.BLACK) ? Color.BLACK : Color.WHITE;
+        return (this.currentPlayer.getColor() == Constants.BLACK) ? Color.BLACK : Color.WHITE;
     }
 
     public Pane getBoardPane() {
         return this.boardPane;
-    }
-
-    public void moveOver() {
-        this.updateScore();
-        this.updatePlayerLabel();
-        this.nextPlayer();
-
-        if (!this.movesPossible(this.currentPlayerColor)) {
-            this.nextPlayer();
-            if (!this.movesPossible(this.currentPlayerColor)) {
-                this.gameOver();
-                return;
-            }
-        }
-
-        this.playTimeline = new Timeline(new KeyFrame(Duration.millis(250), e -> this.toNextTurn()));
-        this.playTimeline.setCycleCount(1);
-        this.playTimeline.play();
     }
 
     private void gameOver() {
@@ -127,4 +116,25 @@ public class Referee {
     public void highlightPossibleMoves() {
         this.board.showValidMoves(this.getCurrentColor(), Constants.VALID_MOVE_COLOR);
     }
+
+    /**
+     * updateForTurn and checkAvailableMoves are helper methods for toNextTurn, which is called to
+     * go to the next turn. It is for readability.
+     */
+    private void updateForTurn() {
+        this.updateScore();
+        this.updatePlayerLabel();
+        this.nextPlayer();
+    }
+    private void checkAvailableMoves() {
+        if (!this.movesPossible(this.currentPlayer.getColor())) {
+            this.nextPlayer();
+            if (!this.movesPossible(this.currentPlayer.getColor())) {
+                this.gameOver();
+            }
+        }
+    }
+
+
+
 }

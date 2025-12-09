@@ -1,7 +1,7 @@
 package othello;
 
 public class SetupGame {
-    private Game game;
+    private final Game game;
     private Player whitePlayer;
     private Player blackPlayer;
     public SetupGame(Game game) {

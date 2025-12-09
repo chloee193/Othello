@@ -1,12 +1,11 @@
 package othello;
 
 import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 
 public class HumanPlayer implements Player {
     private Player nextPlayer;
-    private int color;
+    private final int color;
 
     public HumanPlayer(int color) {
         this.color = color;
@@ -21,7 +20,7 @@ public class HumanPlayer implements Player {
                 boolean piecePlaced = board.placePiece(pos[0], pos[1], this.numToColor(this.color));
                 if (piecePlaced) {
                     referee.getBoardPane().setOnMouseClicked(null);
-                    referee.moveOver();
+                    referee.toNextTurn();
                 }
 
             }

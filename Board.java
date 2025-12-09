@@ -6,7 +6,7 @@ import javafx.scene.paint.Color;
 import java.util.ArrayList;
 
 public class Board {
-    private BoardSquare[][] boardSquares;
+    private final BoardSquare[][] boardSquares;
     private final Pane boardPane;
     public Board(Pane boardPane) {
         this.boardPane = boardPane;
@@ -27,7 +27,7 @@ public class Board {
     }
 
     public void addPiece(int row, int col, Color color) {
-        Pieces piece = new Pieces(row, col, this.boardPane, color);
+        Piece piece = new Piece(row, col, this.boardPane, color);
         this.boardSquares[row][col].placePiece(piece);
     }
 
@@ -51,7 +51,7 @@ public class Board {
     }
 
     public boolean spotEmpty(int row, int col) {
-        return this.boardSquares[row][col].getPiece() == null;
+        return !this.boardSquares[row][col].hasPiece();
     }
 
     public int[] getSquareLocation(double x, double y) {
@@ -76,15 +76,13 @@ public class Board {
             boolean opponentPiecesBetween = false;
 
             while (r >= 0 && r < Constants.NUM_BOARD_SQUARES && c >= 0 && c < Constants.NUM_BOARD_SQUARES) {
-                if (this.getSquare(r, c).getPiece() == null) break;
-                Color pieceColor = this.getSquare(r, c).getPiece().getColor();
+                if (!this.getSquare(r, c).hasPiece()) break;
+                Color pieceColor = this.getSquare(r, c).getPieceColor();
                 if (pieceColor == opponentColor) {
                     opponentPiecesBetween = true;
-                } else if (this.getSquare(r, c).getPiece().getColor() == color) {
+                } else if (this.getSquare(r, c).getPieceColor() == color) {
                     if (opponentPiecesBetween) return true;
                     else break;
-                } else {
-                    break; // check if this is necessary
                 }
                 r += direction[0];
                 c += direction[1];
@@ -99,19 +97,18 @@ public class Board {
         for (int[] direction : directions) {
             int r = row + direction[0];
             int c = col + direction[1];
-            boolean opponentPiecesBetween = false;
             ArrayList<BoardSquare> piecesToBeFlipped = new ArrayList<>();
 
             while (r >= 0 && r < Constants.NUM_BOARD_SQUARES && c >= 0 && c < Constants.NUM_BOARD_SQUARES) {
                 BoardSquare square = this.getSquare(r, c);
-                if (square.getPiece() == null) break;
+                if (!square.hasPiece()) break;
 
-                Color pieceColor = square.getPiece().getColor();
+                Color pieceColor = square.getPieceColor();
                 if (pieceColor == opponentColor) {
                     piecesToBeFlipped.add(square);
                 } else if (pieceColor == color) {
                     for (BoardSquare toFlip : piecesToBeFlipped) {
-                        toFlip.getPiece().setColor(color);
+                        toFlip.setPieceColor(color);
                     }
                     break;
                 } else {
@@ -128,7 +125,7 @@ public class Board {
         for (int r = 0; r < Constants.NUM_BOARD_SQUARES; r++) {
             for (int c = 0; c < Constants.NUM_BOARD_SQUARES; c++) {
                 BoardSquare square = this.boardSquares[r][c];
-                if (square.getPiece() != null && square.getPiece().getColor() == color) {
+                if (square.hasPiece() && square.getPieceColor() == color) {
                     score++;
                 }
             }
@@ -172,29 +169,5 @@ public class Board {
                 this.getSquare(r, c).getRectangle().setFill(Constants.BOARD_COLOR);
             }
         }
-    }
-
-    /**
-     * Useful for seeing when the game ends in simulated board. checks if both black and white can't
-     * make any more moves -> game over.
-     * @return
-     */
-    public boolean gameOver() {
-        return (!this.movesAvailable(Color.BLACK) && !this.movesAvailable(Color.WHITE));
-    }
-
-    /**
-     * Checks if the . Used for the imaginary board to check if the imaginary plays lead to end of
-     * game so it can simulate
-     * @param color
-     * @return
-     */
-    private boolean movesAvailable(Color color) {
-        for (int r = 0; r < Constants.NUM_BOARD_SQUARES; r++) {
-            for (int c = 0; c < Constants.NUM_BOARD_SQUARES; c++) {
-                if (checkValidMove(r, c, color)) return true;
-            }
-        }
-        return false;
     }
 }

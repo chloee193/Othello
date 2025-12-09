@@ -4,14 +4,10 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;
 
 public class Game {
-    private Player whitePlayer;
-    private Player blackPlayer;
-    private Board board;
-    private Referee referee;
-    private Label playerLabel;
+    private final Board board;
+    private final Referee referee;
     public Game(Board board, Pane boardPane, Label scoreLabel, Label playerLabel) {
         this.board = board;
-
         this.referee = new Referee(board, boardPane, scoreLabel, playerLabel);
     }
 

@@ -173,4 +173,28 @@ public class Board {
             }
         }
     }
+
+    /**
+     * Useful for seeing when the game ends in simulated board. checks if both black and white can't
+     * make any more moves -> game over.
+     * @return
+     */
+    public boolean gameOver() {
+        return (!this.movesAvailable(Color.BLACK) && !this.movesAvailable(Color.WHITE));
+    }
+
+    /**
+     * Checks if the . Used for the imaginary board to check if the imaginary plays lead to end of
+     * game so it can simulate
+     * @param color
+     * @return
+     */
+    private boolean movesAvailable(Color color) {
+        for (int r = 0; r < Constants.NUM_BOARD_SQUARES; r++) {
+            for (int c = 0; c < Constants.NUM_BOARD_SQUARES; c++) {
+                if (checkValidMove(r, c, color)) return true;
+            }
+        }
+        return false;
+    }
 }

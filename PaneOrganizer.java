@@ -57,7 +57,7 @@ public class PaneOrganizer {
             for (int c = 0; c < 10; c++) {
                 if (r == 0 || r == 9 || c == 0 || c == 9) {
                     Rectangle borderSquare = new Rectangle(Constants.SQUARE_WIDTH, Constants.SQUARE_WIDTH);
-                    borderSquare.setFill(Color.RED);
+                    borderSquare.setFill(Constants.BORDER_COLOR);
                     borderSquare.setX(c * Constants.SQUARE_WIDTH);
                     borderSquare.setY(r * Constants.SQUARE_WIDTH);
                     borderSquare.setStroke(Color.BLACK);

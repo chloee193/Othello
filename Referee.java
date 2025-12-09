@@ -33,15 +33,10 @@ public class Referee {
         this.blackPlayer.setNextPlayer(whitePlayer);
     }
 
-    private void playTurn() {
-        playTimeline.stop();
-        board.showValidMoves(getCurrentColor(), Constants.VALID_MOVE_COLOR);
-        currentPlayer.takeTurn(board, this);
-    }
 
     private void toNextTurn() {
         if (playTimeline != null) { playTimeline.stop();}
-        board.showValidMoves(getCurrentColor(), Constants.VALID_MOVE_COLOR);
+        this.highlightPossibleMoves();
         currentPlayer.takeTurn(board, this);
     }
 
@@ -110,5 +105,9 @@ public class Referee {
         }
 
         currentPlayer = null;
+    }
+
+    public void highlightPossibleMoves() {
+        board.showValidMoves(getCurrentColor(), Constants.VALID_MOVE_COLOR);
     }
 }

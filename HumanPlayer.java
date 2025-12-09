@@ -21,6 +21,7 @@ public class HumanPlayer implements Player {
                 boolean piecePlaced = board.placePiece(pos[0], pos[1], numToColor(color));
                 if (piecePlaced) {
                     referee.getBoardPane().setOnMouseClicked(null);
+                    //referee.highlightPossibleMoves();
                     referee.moveOver();
                 }
 

@@ -31,11 +31,4 @@ public class Pieces {
     public Circle getCircle() {
         return this.circle;
     }
-
-    //public void setPosition(int newRow, int newCol) {
-        //this.col = newCol;
-        //this.row = newRow;
-        //this.circle.setCenterX(this.col*Constants.SQUARE_WIDTH - Constants.SQUARE_WIDTH/2 );
-        //this.circle.setCenterY(this.row*Constants.SQUARE_WIDTH - Constants.SQUARE_WIDTH/2);
-    //}
 }

@@ -17,10 +17,12 @@ public class ComputerPlayer implements Player {
 
     @Override
     public void takeTurn(Board board, Referee referee) {
+        // decide whats the best move based on the setting (0 for human, 1/2/3 for computer)
         Move bestMove = getBestMove(board, this.level, color);
         if (bestMove != null) {
             board.placePiece(bestMove.getRow(), bestMove.getCol(), numToColor(color));
         }
+
         referee.moveOver();
     }
 
@@ -34,15 +36,15 @@ public class ComputerPlayer implements Player {
     public Player getNextPlayer() { return this.nextPlayer;}
 
     public Move getBestMove(Board board, int intelligenceLevel, int currentPlayerColor) {
-        ArrayList<Move> validMoves = getValidMoves(board, currentPlayerColor);
-        if (validMoves.isEmpty()) {
+        ArrayList<Move> possibleMoves = getValidMoves(board, currentPlayerColor);
+        if (possibleMoves.isEmpty()) {
             return new Move(-1, -1, (intelligenceLevel == 1) ? Integer.MIN_VALUE : 0);
         }
 
         Move bestMove = null;
         int bestValue = Integer.MIN_VALUE;
 
-        for (Move move : validMoves) {
+        for (Move move : possibleMoves) {
             Board copyBoard = copyBoard(board);
             copyBoard.placePiece(move.getRow(), move.getCol(), numToColor(currentPlayerColor));
 
@@ -81,6 +83,12 @@ public class ComputerPlayer implements Player {
         return copyBoard;
     }
 
+    /**
+     * Gets the valid moves the computer could execute and stores it in a list
+     * @param board the
+     * @param playerColor
+     * @return
+     */
     private ArrayList<Move> getValidMoves(Board board, int playerColor) {
         ArrayList<Move> possibleMoves = new ArrayList<>();
         Color color = numToColor(playerColor);

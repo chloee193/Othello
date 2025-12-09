@@ -60,24 +60,10 @@ public class Referee {
         this.toNextTurn();
     }
 
-    public void nextTurn() {
-
-        board.showValidMoves(getCurrentColor(), Color.LIGHTGRAY);
-        this.currentPlayer.takeTurn(this.board, this);
-    }
-
     public void updateScore() {
         int blackScore = this.board.countScore(Color.BLACK);
         int whiteScore = this.board.countScore(Color.WHITE);
         this.scoreLabel.setText("Black Score: " + blackScore + "   White Score: " + whiteScore);
-    }
-
-    public void displayValidMoves() {
-        board.showValidMoves(getCurrentColor(), Constants.VALID_MOVE_COLOR);
-    }
-
-    public Player getCurrentPlayer() {
-        return this.currentPlayer;
     }
 
     private Color getCurrentColor() {
@@ -91,6 +77,31 @@ public class Referee {
     public void moveOver() {
         updateScore();
         nextPlayer();
-        new Timeline(new KeyFrame(Duration.millis(100), e -> toNextTurn())).play();
+
+        if (!movesPossible(currentPlayerColor)) {
+            nextPlayer();
+            if (!movesPossible(currentPlayerColor)) {
+                //gameOver();
+                return;
+            }
+        }
+
+        if (playTimeline != null) { playTimeline.stop();}
+
+        playTimeline = new Timeline(new KeyFrame(Duration.millis(250), e -> toNextTurn()));
+        playTimeline.setCycleCount(1);
+        playTimeline.play();
+    }
+
+    private boolean movesPossible(int currentPlayerColor) {
+        for (int r = 0; r < Constants.NUM_BOARD_SQUARES; r++) {
+            for (int c = 0; c < Constants.NUM_BOARD_SQUARES; c++) {
+                if (board.checkValidMove(r, c, (currentPlayerColor == Constants.BLACK) ? Color.BLACK : Color.WHITE)) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 }

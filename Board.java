@@ -33,8 +33,8 @@ public class Board {
 
     public boolean placePiece(int row, int col, Color color) {
         if (!this.checkValidMove(row, col, color)) return false;
-        addPiece(row, col, color);
-        flipPieces(row, col, color);
+        this.addPiece(row, col, color);
+        this.flipPieces(row, col, color);
         return true;
     }
 
@@ -66,7 +66,7 @@ public class Board {
     }
 
     public boolean checkValidMove(int row, int col, Color color) {
-        if (!spotEmpty(row, col)) return false;
+        if (!this.spotEmpty(row, col)) return false;
 
         Color opponentColor = (color == Color.BLACK) ? Color.WHITE : Color.BLACK;
         int[][] directions = {{0, 1}, {0, -1}, {1, 0}, {-1, 0}, {1, 1}, {1, -1}, {-1, 1}, {-1, -1}};
@@ -76,11 +76,11 @@ public class Board {
             boolean opponentPiecesBetween = false;
 
             while (r >= 0 && r < Constants.NUM_BOARD_SQUARES && c >= 0 && c < Constants.NUM_BOARD_SQUARES) {
-                if (getSquare(r, c).getPiece() == null) break;
-                Color pieceColor = getSquare(r, c).getPiece().getColor();
+                if (this.getSquare(r, c).getPiece() == null) break;
+                Color pieceColor = this.getSquare(r, c).getPiece().getColor();
                 if (pieceColor == opponentColor) {
                     opponentPiecesBetween = true;
-                } else if (getSquare(r, c).getPiece().getColor() == color) {
+                } else if (this.getSquare(r, c).getPiece().getColor() == color) {
                     if (opponentPiecesBetween) return true;
                     else break;
                 } else {
@@ -103,7 +103,7 @@ public class Board {
             ArrayList<BoardSquare> piecesToBeFlipped = new ArrayList<>();
 
             while (r >= 0 && r < Constants.NUM_BOARD_SQUARES && c >= 0 && c < Constants.NUM_BOARD_SQUARES) {
-                BoardSquare square = getSquare(r, c);
+                BoardSquare square = this.getSquare(r, c);
                 if (square.getPiece() == null) break;
 
                 Color pieceColor = square.getPiece().getColor();
@@ -139,12 +139,25 @@ public class Board {
     public void showValidMoves(Color currentPlayerColor, Color highlightColor) {
         for (int r = 0; r < Constants.NUM_BOARD_SQUARES; r++) {
             for (int c = 0; c < Constants.NUM_BOARD_SQUARES; c++) {
-                if (!checkValidMove(r, c, currentPlayerColor)) {
-                    getSquare(r, c).getRectangle().setFill(Constants.BOARD_COLOR);
+                if (!this.checkValidMove(r, c, currentPlayerColor)) {
+                    this.getSquare(r, c).getRectangle().setFill(Constants.BOARD_COLOR);
                 } else {
-                    getSquare(r, c).getRectangle().setFill(highlightColor);
+                    this.getSquare(r, c).getRectangle().setFill(highlightColor);
                 }
             }
         }
+    }
+
+    /**
+     * This method clears all the tiles off the board +  resets the board pieces
+     */
+    public void resetBoard() {
+        for (int r = 0; r < Constants.NUM_BOARD_SQUARES; r++) {
+            for (int c = 0; c < Constants.NUM_BOARD_SQUARES; c++) {
+                boardSquares[r][c].removePiece(this.boardPane);
+            }
+        }
+
+        this.initialPieces();
     }
 }

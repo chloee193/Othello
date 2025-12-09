@@ -26,11 +26,6 @@ public class SetupGame {
         }
     }
 
-    public void restartGame() {
-        this.board.initialPieces();
-        //other restart game stuff tbd
-    }
-
     public void setPlayers(Player whitePlayer, Player blackPlayer) {
         this.whitePlayer = whitePlayer;
         this.blackPlayer = blackPlayer;
@@ -41,5 +36,11 @@ public class SetupGame {
 
     public Board getBoard() {
         return this.board;
+    }
+
+    public void resetGame() {
+        board.resetBoard();
+        referee.startGame();
+        referee.updateScore();
     }
 }

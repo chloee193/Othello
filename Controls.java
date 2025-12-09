@@ -156,6 +156,15 @@ public class Controls {
         }
       }
 
+      Player whitePlayer;
+      Player blackPlayer;
+
+      whitePlayer = (whitePlayerMode == 0) ? new HumanPlayer(Constants.WHITE) : new ComputerPlayer(Constants.WHITE, whitePlayerMode);
+      blackPlayer = (blackPlayerMode == 0) ? new HumanPlayer(Constants.BLACK) : new ComputerPlayer(Constants.BLACK, blackPlayerMode);
+
+      this.game.setPlayers(whitePlayer, blackPlayer);
+      this.game.startGame();
+
       /* TODO: Set the Game's players, which starts the game. whitePlayerMode and blackPlayerMode store the modes of
           the players, where 0 is HumanPlayer, and 1-3 are levels 1-3 of ComputerPlayer respectively. We also provide
           whitePlayerDeterministic and blackPlayerDeterministic which stores whether the players should be
@@ -168,7 +177,7 @@ public class Controls {
   /* TODO: Fill out this handle method once you have figured out how to reset the game.
       This will most likely not be done until after you have implemented turn-taking and score-keeping */
     public void resetHandler(ActionEvent e){
-      
+      game.resetGame();
     }
 
 

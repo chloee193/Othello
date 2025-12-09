@@ -28,6 +28,10 @@ public class Pieces {
         return (Color) this.circle.getFill();
     }
 
+    public Circle getCircle() {
+        return this.circle;
+    }
+
     //public void setPosition(int newRow, int newCol) {
         //this.col = newCol;
         //this.row = newRow;

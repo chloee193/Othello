@@ -1,5 +1,6 @@
 package othello;
 
+import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 
@@ -32,9 +33,10 @@ public class BoardSquare {
         this.piece = piece;
     }
 
-    public void flipPiece() {
+    public void removePiece(Pane boardpane) {
         if (this.piece != null) {
-            this.piece.setColor(this.piece.getColor() == Color.BLACK ? Color.WHITE : Color.BLACK);
+            boardpane.getChildren().remove(this.piece.getCircle());
+            this.piece = null;
         }
     }
 }

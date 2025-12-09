@@ -24,4 +24,6 @@ public class Game {
 
         referee.setPlayers(whitePlayer, blackPlayer);
     }
+
+
 }

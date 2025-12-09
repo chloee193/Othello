@@ -7,9 +7,6 @@ import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.util.Duration;
 
-import java.util.ArrayList;
-
-
 public class Referee {
     private Board board;
     private Label scoreLabel;
@@ -35,9 +32,10 @@ public class Referee {
 
 
     private void toNextTurn() {
-        if (playTimeline != null) { playTimeline.stop();}
-        this.highlightPossibleMoves();
-        currentPlayer.takeTurn(board, this);
+        if (this.playTimeline != null) { this.playTimeline.stop();}
+        this.board.erasePossibleMoves();
+        if (this.currentPlayer.isHumanPlayer()) { this.highlightPossibleMoves();}
+        this.currentPlayer.takeTurn(this.board, this);
     }
 
     private void nextPlayer() {
@@ -51,7 +49,7 @@ public class Referee {
     }
 
     public void startGame() {
-        this.currentPlayer = whitePlayer;
+        this.currentPlayer = this.whitePlayer;
         this.currentPlayerColor = Constants.WHITE;
         this.toNextTurn();
     }
@@ -63,7 +61,7 @@ public class Referee {
     }
 
     private Color getCurrentColor() {
-        return (currentPlayerColor == Constants.BLACK) ? Color.BLACK : Color.WHITE;
+        return (this.currentPlayerColor == Constants.BLACK) ? Color.BLACK : Color.WHITE;
     }
 
     public Pane getBoardPane() {
@@ -71,26 +69,26 @@ public class Referee {
     }
 
     public void moveOver() {
-        updateScore();
-        nextPlayer();
+        this.updateScore();
+        this.nextPlayer();
 
-        if (!movesPossible(currentPlayerColor)) {
-            nextPlayer();
-            if (!movesPossible(currentPlayerColor)) {
+        if (!this.movesPossible(this.currentPlayerColor)) {
+            this.nextPlayer();
+            if (!this.movesPossible(this.currentPlayerColor)) {
                 //gameOver();
                 return;
             }
         }
 
-        playTimeline = new Timeline(new KeyFrame(Duration.millis(250), e -> toNextTurn()));
-        playTimeline.setCycleCount(1);
-        playTimeline.play();
+        this.playTimeline = new Timeline(new KeyFrame(Duration.millis(250), e -> this.toNextTurn()));
+        this.playTimeline.setCycleCount(1);
+        this.playTimeline.play();
     }
 
     private boolean movesPossible(int currentPlayerColor) {
         for (int r = 0; r < Constants.NUM_BOARD_SQUARES; r++) {
             for (int c = 0; c < Constants.NUM_BOARD_SQUARES; c++) {
-                if (board.checkValidMove(r, c, (currentPlayerColor == Constants.BLACK) ? Color.BLACK : Color.WHITE)) {
+                if (this.board.checkValidMove(r, c, (currentPlayerColor == Constants.BLACK) ? Color.BLACK : Color.WHITE)) {
                     return true;
                 }
             }
@@ -99,15 +97,7 @@ public class Referee {
         return false;
     }
 
-    public void stopGame() {
-        if (playTimeline != null) {
-            playTimeline.stop();
-        }
-
-        currentPlayer = null;
-    }
-
     public void highlightPossibleMoves() {
-        board.showValidMoves(getCurrentColor(), Constants.VALID_MOVE_COLOR);
+        this.board.showValidMoves(this.getCurrentColor(), Constants.VALID_MOVE_COLOR);
     }
 }

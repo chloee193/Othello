@@ -14,16 +14,20 @@ public class Game {
     }
 
     public void startGame() {
-        board.initialPieces();
-        referee.startGame();
+        this.board.initialPieces();
+        this.referee.startGame();
     }
 
+    /**
+     * setPlayers sets the game's white player and black player, and then gives it to the referee
+     * @param whitePlayer
+     * @param blackPlayer
+     */
     public void setPlayers(Player whitePlayer, Player blackPlayer) {
-        this.whitePlayer = whitePlayer;
-        this.blackPlayer = blackPlayer;
-
-        referee.setPlayers(whitePlayer, blackPlayer);
+        this.referee.setPlayers(whitePlayer, blackPlayer);
     }
 
-
+    public Board getBoard() {
+        return this.board;
+    }
 }

@@ -18,10 +18,9 @@ public class HumanPlayer implements Player {
             int[] pos = board.getSquareLocation(e.getX(), e.getY());
 
             if (pos != null) {
-                boolean piecePlaced = board.placePiece(pos[0], pos[1], numToColor(color));
+                boolean piecePlaced = board.placePiece(pos[0], pos[1], this.numToColor(this.color));
                 if (piecePlaced) {
                     referee.getBoardPane().setOnMouseClicked(null);
-                    //referee.highlightPossibleMoves();
                     referee.moveOver();
                 }
 
@@ -43,7 +42,14 @@ public class HumanPlayer implements Player {
         return this.nextPlayer;
     }
 
+    @Override
+    public boolean isHumanPlayer() {
+        return true;
+    }
+
     private Color numToColor(int color) {
         return (color == Constants.BLACK) ? Color.BLACK : Color.WHITE;
     }
+
+
 }

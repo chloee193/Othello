@@ -154,10 +154,23 @@ public class Board {
     public void resetBoard() {
         for (int r = 0; r < Constants.NUM_BOARD_SQUARES; r++) {
             for (int c = 0; c < Constants.NUM_BOARD_SQUARES; c++) {
-                boardSquares[r][c].removePiece(this.boardPane);
+                this.boardSquares[r][c].removePiece(this.boardPane);
             }
         }
 
         this.initialPieces();
+    }
+
+    /**
+     * The erasePossibleMoves method ensures that even if the game "mode" is changed during the
+     * game (like human vs human to computer vs computer), there won't be leftover highlighted valid
+     * moves from the human.
+     */
+    public void erasePossibleMoves() {
+        for (int r = 0; r < Constants.NUM_BOARD_SQUARES; r++) {
+            for (int c = 0; c < Constants.NUM_BOARD_SQUARES; c++) {
+                this.getSquare(r, c).getRectangle().setFill(Constants.BOARD_COLOR);
+            }
+        }
     }
 }

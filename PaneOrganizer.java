@@ -6,8 +6,6 @@ import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 
-import java.util.Set;
-
 public class PaneOrganizer {
     private final Pane root;
     private final Pane boardPane;
@@ -43,9 +41,8 @@ public class PaneOrganizer {
         this.board = new Board(this.boardPane);
         this.game = new Game(this.board, this.boardPane, this.scoreLabel);
 
-        this.setupGame = new SetupGame(game, board, boardPane, scoreLabel);
-        this.setupGame.setPlayers(new HumanPlayer(Constants.WHITE), new HumanPlayer(Constants.BLACK));
-        setupGame.startGame();
+        this.setupGame = new SetupGame(this.game);
+        this.setupGame.startGame(new HumanPlayer(Constants.WHITE), new HumanPlayer(Constants.BLACK));
         this.controls = new Controls(this.setupGame);
         Pane controlsPane = this.controls.getPane();
         controlsPane.setLayoutX(Constants.SQUARE_WIDTH * 10);

@@ -3,7 +3,6 @@ package othello;
 import javafx.scene.shape.Circle;
 import javafx.scene.paint.Color;
 import javafx.scene.layout.Pane;
-import javafx.scene.shape.Rectangle;
 
 public class Pieces {
     private Circle circle;
@@ -13,10 +12,10 @@ public class Pieces {
     public Pieces(int row, int col, Pane boardPane, Color color) {
         this.row = row;
         this.col = col;
-        this.circle = new Circle(Constants.SQUARE_WIDTH/2 - 5);
+        this.circle = new Circle((float) Constants.SQUARE_WIDTH/2 - 5);
         this.circle.setFill(color);
-        this.circle.setCenterX(this.col*Constants.SQUARE_WIDTH + Constants.SQUARE_WIDTH/2 );
-        this.circle.setCenterY(this.row*Constants.SQUARE_WIDTH + Constants.SQUARE_WIDTH/2);
+        this.circle.setCenterX((float)(this.col*Constants.SQUARE_WIDTH + Constants.SQUARE_WIDTH/2));
+        this.circle.setCenterY((float)(this.row*Constants.SQUARE_WIDTH + Constants.SQUARE_WIDTH/2));
         boardPane.getChildren().add(this.circle);
     }
 

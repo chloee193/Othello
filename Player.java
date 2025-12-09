@@ -5,5 +5,6 @@ public interface Player {
     int getColor();
     Player getNextPlayer();
     void setNextPlayer(Player player);
+    boolean isHumanPlayer();
 
 }

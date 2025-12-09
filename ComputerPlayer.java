@@ -35,6 +35,11 @@ public class ComputerPlayer implements Player {
     @Override
     public Player getNextPlayer() { return this.nextPlayer;}
 
+    @Override
+    public boolean isHumanPlayer() {
+        return false;
+    }
+
     public Move getBestMove(Board board, int intelligenceLevel, int currentPlayerColor) {
         ArrayList<Move> possibleMoves = getValidMoves(board, currentPlayerColor);
         if (possibleMoves.isEmpty()) {

@@ -78,7 +78,7 @@ public class ComputerPlayer implements Player {
         for (int r = 0; r < Constants.NUM_BOARD_SQUARES; r++) {
             for (int c = 0; c < Constants.NUM_BOARD_SQUARES; c++) {
                 if (!board.spotEmpty(r, c)) {
-                    Color color = board.getSquare(r, c).getPieceColor();
+                    Color color = board.getPieceColor(r, c);
                     copyBoard.addPiece(r, c, color);
                 }
             }
@@ -129,7 +129,7 @@ public class ComputerPlayer implements Player {
         for (int r = 0; r < Constants.NUM_BOARD_SQUARES; r++) {
             for (int c = 0; c < Constants.NUM_BOARD_SQUARES; c++) {
                 if (!board.spotEmpty(r, c)) {
-                    Color pieceColor = board.getSquare(r, c).getPieceColor();
+                    Color pieceColor = board.getPieceColor(r, c);
                     int value = Constants.BOARD_WEIGHTS[r][c];
                     if (pieceColor == playerColor) scoreSum += value;
                     else scoreSum -= value;

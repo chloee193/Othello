@@ -9,8 +9,8 @@ import javafx.scene.Scene;
   * The main method of this application calls the App constructor. You
   * will need to fill in the constructor to instantiate your game.
   *
-  * Class comments here...
-  *
+ * The App class extends Application. it is in charge of setting up the scene for the whole game and
+ * showing it. It initializes the pane organizer which lets you see everything, and sizes the scene.
   */
 
 public class App extends Application {
@@ -19,7 +19,8 @@ public class App extends Application {
     public void start(Stage stage) {
         // Create top-level object, set up the scene, and show the stage here.
         PaneOrganizer organizer = new PaneOrganizer();
-        Scene scene = new Scene(organizer.getRoot(), Constants.SCENE_WIDTH + 250, Constants.SCENE_WIDTH);
+        Scene scene = new Scene(organizer.getRoot(), Constants.SCENE_WIDTH +
+                Constants.CONTROLS_WIDTH, Constants.SCENE_WIDTH);
         stage.setScene(scene);
         stage.setTitle("Othello");
         stage.show();

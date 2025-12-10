@@ -13,6 +13,7 @@ public class Constants {
     public static final Color BOARD_COLOR = Color.GREEN;
     public static final Color VALID_MOVE_COLOR = Color.web("#D3D3D3");
     public static final Color BORDER_COLOR = Color.web("#BB3F3F");
+    public static final int CONTROLS_WIDTH = 260;
     public static final int TIMELINE_MILLIS = 250;
     public static final int[][] BOARD_WEIGHTS = {
             {200, -70, 30, 25, 25, 30, -70, 200},

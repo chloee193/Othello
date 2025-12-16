@@ -5,14 +5,9 @@ import javafx.stage.Stage;
 import javafx.scene.Scene;
 
 /**
-  * This is the  main class where your Othello game will start.
-  * The main method of this application calls the App constructor. You
-  * will need to fill in the constructor to instantiate your game.
-  *
  * The App class extends Application. it is in charge of setting up the scene for the whole game and
  * showing it. It initializes the pane organizer which lets you see everything, and sizes the scene.
   */
-
 public class App extends Application {
 
     @Override
@@ -27,7 +22,7 @@ public class App extends Application {
     }
 
     /*
-    * Here is the mainline! No need to change this.
+    * Here is the mainline!
     */
     public static void main(String[] argv) {
         // launch is a method inherited from Application

@@ -262,7 +262,6 @@ public class Board {
         }
     }
 
-
     /**
      * checks if there is a piece in a spot
      * @param row being checked

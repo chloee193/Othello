@@ -14,7 +14,7 @@ import javafx.scene.layout.VBox;
 
 /*
  * Controls sets up the GUI for the game menu, allowing the user to pick the
- * game modes and to start and track games. Controls holds a one-way reference
+ * game modes and to start and track games. Controls hold a one-way reference
  * to the Game, so it can control the Game's player settings.
  */
 public class Controls {
@@ -137,7 +137,6 @@ public class Controls {
   /*
    * Handler for Apply Settings button.
    */
-
     public void applySettings(ActionEvent e) {
 
       // Determine game play mode for each player.
@@ -164,23 +163,9 @@ public class Controls {
               new ComputerPlayer(Constants.BLACK, blackPlayerMode);
 
       this.game.startGame(whitePlayer, blackPlayer);
-      /* TODO: Set the Game's players, which starts the game. whitePlayerMode and blackPlayerMode
-          store the modes of the players, where 0 is HumanPlayer, and 1-3 are levels 1-3 of
-          ComputerPlayer respectively. We also provide whitePlayerDeterministic and
-          blackPlayerDeterministic which stores whether the players should be deterministic or not,
-          but feel free to ignore these unless you are doing the deterministic Bells&Whistles. You
-          should have a method in the game class that sets the players of the game, and then call
-          this method here with the information we provided! */
-
   }
 
-  /* TODO: Fill out this handle method once you have figured out how to reset the game.
-      This will most likely not be done until after you have implemented turn-taking and
-      score-keeping */
     public void resetHandler(ActionEvent e){
       this.game.resetGame();
     }
-
-
-
 }

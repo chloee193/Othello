@@ -6,7 +6,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 
 /**
- * The paneorganizer makes the visual ui/layout of the game. the board, border, controls, labels,
+ * The Pane Organizer makes the visual ui/layout of the game. the board, border, controls, labels,
  * pieces all have to be placed on panes so be seen by the player.
  */
 public class PaneOrganizer {

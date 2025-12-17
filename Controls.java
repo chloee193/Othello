@@ -134,7 +134,7 @@ public class Controls {
         quitButton);
   }
 
-  /*
+   /*
    * Handler for Apply Settings button.
    */
     public void applySettings(ActionEvent e) {

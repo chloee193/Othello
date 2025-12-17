@@ -25,7 +25,7 @@ public class Referee {
      * @param board game board
      * @param boardPane pane of the board
      * @param scoreLabel contains the score
-     * @param playerLabel contains the player who's turn it is
+     * @param playerLabel contains the player whose turn it is
      */
     public Referee(Board board, Pane boardPane, Label scoreLabel, Label playerLabel) {
         this.board = board;
@@ -73,7 +73,7 @@ public class Referee {
         }
     }
 
-   //gots to next player
+   //goes to next player
     private void nextPlayer() {
         this.currentPlayer = this.currentPlayer.getNextPlayer();
     }
@@ -106,7 +106,7 @@ public class Referee {
         return (this.currentPlayer.getColor() == Constants.BLACK) ? Color.BLACK : Color.WHITE;
     }
 
-    //gets boardpane
+    //gets board pane
     public Pane getBoardPane() {
         return this.boardPane;
     }
@@ -127,7 +127,7 @@ public class Referee {
     }
 
     /**
-     * finds the mvoes possible for current player
+     * finds the moves possible for current player
      * @param currentPlayerColor current player's color as a number 1 or 0
      * @return true if moves are possible
      */

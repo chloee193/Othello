@@ -7,7 +7,7 @@ import java.util.List;
 
 /**
  * ComputerPlayer is in charge of the minimax functionality of the game. it implements the player
- * interface, and has 3 levels of ai that play othello at different levels
+ * interface, and has 3 levels of AI that play othello at different levels
  */
 public class ComputerPlayer implements Player {
     private final int color;
@@ -31,7 +31,7 @@ public class ComputerPlayer implements Player {
      */
     @Override
     public void takeTurn(Board board, Referee referee) {
-        // decide whats the best move based on the setting (0 for human, 1/2/3 for computer)
+        // decide what's the best move based on the setting (0 for human, 1/2/3 for computer)
         Move bestMove = this.getBestMove(board, this.level, this.color);
         if (bestMove != null && bestMove.getRow() != -1 && bestMove.getCol() != -1) {
             board.placePiece(bestMove.getRow(), bestMove.getCol(), this.numToColor(this.color));
@@ -95,7 +95,7 @@ public class ComputerPlayer implements Player {
 
 
     /**
-     * copyboard for the sake of testing moves when there's more than one step thinking ahead
+     * Copy board for the sake of testing moves when there's more than one step thinking ahead
      * @param board fake board
      * @return a board
      */
@@ -155,10 +155,10 @@ public class ComputerPlayer implements Player {
     }
 
     /**
-     * calculates the math behind each turn the ai is calculating. adds up the pieces and flipped
-     * pieces to get a value for a move
+     * Calculates the math behind each turn the AI is calculating. Adds up the pieces and flipped
+     * pieces to get a value for a move.
      * @param board on the game board
-     * @param colorInt the number of the player's color white = 0,blakc = 1
+     * @param colorInt the number of the player's color white = 0,black = 1
      * @return score
      */
     public int boardEval(Board board, int colorInt) {
@@ -180,7 +180,7 @@ public class ComputerPlayer implements Player {
 
     /**
      * turns a number value (0 or 1) into colors (white/black)
-     * @param color
+     * @param
      * @return
      */
     private Color numToColor(int color) {

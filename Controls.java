@@ -51,7 +51,7 @@ public class Controls {
 
   private void setupInstructions() {
     Label instructionsLabel = new Label(
-        "Select options, then press Apply Settings");
+            "Select options, then press Apply Settings");
     this.controlsPane.getChildren().add(instructionsLabel);
   }
 
@@ -65,7 +65,7 @@ public class Controls {
     playersMenu.setSpacing(10);
     playersMenu.setAlignment(Pos.CENTER);
     playersMenu.getChildren().addAll(this.playerMenu(Constants.WHITE),
-        this.playerMenu(Constants.BLACK));
+            this.playerMenu(Constants.BLACK));
 
     this.controlsPane.getChildren().add(playersMenu);
   }
@@ -131,41 +131,41 @@ public class Controls {
     quitButton.setFocusTraversable(false);
 
     this.controlsPane.getChildren().addAll(applySettingsButton, resetButton,
-        quitButton);
+            quitButton);
   }
 
-   /*
+  /*
    * Handler for Apply Settings button.
    */
-    public void applySettings(ActionEvent e) {
+  public void applySettings(ActionEvent e) {
 
-      // Determine game play mode for each player.
-      int whitePlayerMode = 0;
-      int blackPlayerMode = 0;
-      for (int player = 0; player < 2; player++) {
-        for (int mode = 0; mode < 4; mode++) {
-          if (this.playerButtons[player][mode].isSelected()) {
-            if (player == Constants.WHITE) {
-              whitePlayerMode = mode;
-            } else {
-              blackPlayerMode = mode;
-            }
+    // Determine game play mode for each player.
+    int whitePlayerMode = 0;
+    int blackPlayerMode = 0;
+    for (int player = 0; player < 2; player++) {
+      for (int mode = 0; mode < 4; mode++) {
+        if (this.playerButtons[player][mode].isSelected()) {
+          if (player == Constants.WHITE) {
+            whitePlayerMode = mode;
+          } else {
+            blackPlayerMode = mode;
           }
         }
       }
+    }
 
-      Player whitePlayer;
-      Player blackPlayer;
+    Player whitePlayer;
+    Player blackPlayer;
 
-      whitePlayer = (whitePlayerMode == 0) ? new HumanPlayer(Constants.WHITE) :
-              new ComputerPlayer(Constants.WHITE, whitePlayerMode);
-      blackPlayer = (blackPlayerMode == 0) ? new HumanPlayer(Constants.BLACK) :
-              new ComputerPlayer(Constants.BLACK, blackPlayerMode);
+    whitePlayer = (whitePlayerMode == 0) ? new HumanPlayer(Constants.WHITE) :
+            new ComputerPlayer(Constants.WHITE, whitePlayerMode);
+    blackPlayer = (blackPlayerMode == 0) ? new HumanPlayer(Constants.BLACK) :
+            new ComputerPlayer(Constants.BLACK, blackPlayerMode);
 
-      this.game.startGame(whitePlayer, blackPlayer);
+    this.game.startGame(whitePlayer, blackPlayer);
   }
 
-    public void resetHandler(ActionEvent e){
-      this.game.resetGame();
-    }
+  public void resetHandler(ActionEvent e){
+    this.game.resetGame();
+  }
 }

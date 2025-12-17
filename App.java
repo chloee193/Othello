@@ -7,7 +7,7 @@ import javafx.scene.Scene;
 /**
  * The App class extends Application. it is in charge of setting up the scene for the whole game and
  * showing it. It initializes the pane organizer which lets you see everything, and sizes the scene.
-  */
+ */
 public class App extends Application {
 
     @Override

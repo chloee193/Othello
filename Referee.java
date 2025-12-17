@@ -73,7 +73,7 @@ public class Referee {
         }
     }
 
-   //goes to next player
+    //goes to next player
     private void nextPlayer() {
         this.currentPlayer = this.currentPlayer.getNextPlayer();
     }
@@ -167,7 +167,4 @@ public class Referee {
             }
         }
     }
-
-
-
 }

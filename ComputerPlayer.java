@@ -165,7 +165,6 @@ public class ComputerPlayer implements Player {
             }
         }
 
-
         // Considers # of pieces after from a move
         int pieceDiff = board.countScore(playerColor) - board.countScore(opponentColor);
         scoreSum += pieceDiff * 5;

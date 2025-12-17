@@ -88,7 +88,7 @@ public class Referee {
     private void updateScore() {
         int blackScore = this.board.countScore(Color.BLACK);
         int whiteScore = this.board.countScore(Color.WHITE);
-        this.scoreLabel.setText("Black Score: " + blackScore + "   White Score: " + whiteScore);
+        this.scoreLabel.setText("White Score: " + whiteScore + "   Black Score: " + blackScore);
     }
 
     /**

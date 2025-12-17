@@ -31,7 +31,7 @@ public class PaneOrganizer {
         borderPane.getChildren().add(boardPane);
 
         // makes score label and player label
-        Label scoreLabel = new Label("Black Score: 2   White Score: 2");
+        Label scoreLabel = new Label("White Score: 2   Black Score: 2");
         scoreLabel.setLayoutX(Constants.SQUARE_WIDTH * 10.5);
         scoreLabel.setLayoutY(Constants.SQUARE_WIDTH * 5);
         Label playerLabel = new Label("Currently: White Turn");

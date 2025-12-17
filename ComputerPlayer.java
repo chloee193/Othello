@@ -15,7 +15,7 @@ public class ComputerPlayer implements Player {
     private Player nextPlayer;
 
     /**
-     * makes a computer player that takes a color and an intelligence level
+     * Creates a computer player that takes a color and an intelligence level
      * @param color of the player
      * @param level smartness of the player
      */
@@ -25,14 +25,14 @@ public class ComputerPlayer implements Player {
     }
 
     /**
-     * does the player's turn, finds the best move and places the piece
+     * Does the player's turn, finds the best move and places the piece
      * @param board of the game
      * @param referee controls the player's turns
      */
     @Override
     public void takeTurn(Board board, Referee referee) {
-        // decide what's the best move based on the setting (0 for human, 1/2/3 for computer)
-        Move bestMove = this.getBestMove(board, this.level, this.color);
+        // Decides the best move based on the AI level
+        Move bestMove = this.getBestMove(board, this.level, this.color, Constants.LOW_VALUE_MOVE, -Constants.LOW_VALUE_MOVE);
         if (bestMove != null && bestMove.getRow() != -1 && bestMove.getCol() != -1) {
             board.placePiece(bestMove.getRow(), bestMove.getCol(), this.numToColor(this.color));
         }
@@ -54,14 +54,9 @@ public class ComputerPlayer implements Player {
     public boolean isHumanPlayer() { return false;}
 
     /**
-     * finds the best move for the AI to play. looks at the weighting on the board and calculates
-     * how the points would change for each move to decide.
-     * @param board game board
-     * @param intelligenceLevel determines how many moves ahead it thinks
-     * @param currentPlayerColor the player it's doing it for
-     * @return the best move it determines
+     * Finds the best move for the AI to play. Uses minimax AI with alpha-beta pruning.
      */
-    public Move getBestMove(Board board, int intelligenceLevel, int currentPlayerColor) {
+    public Move getBestMove(Board board, int intelligenceLevel, int currentPlayerColor, int alpha, int beta) {
         if (intelligenceLevel == 0 || this.gameOver(board)) {
             int value = this.boardEval(board, currentPlayerColor);
             return new Move(-1, -1, value);
@@ -73,7 +68,7 @@ public class ComputerPlayer implements Player {
 
         List<Move> possibleMoves = this.getValidMoves(board, currentPlayerColor);
         if (possibleMoves.isEmpty()) {
-            Move opponentBest = this.getBestMove(board, intelligenceLevel -1, opponentInt);
+            Move opponentBest = this.getBestMove(board, intelligenceLevel -1, opponentInt, -beta, -alpha);
             return new Move(-1, -1, -opponentBest.getValue());
         }
 
@@ -83,21 +78,22 @@ public class ComputerPlayer implements Player {
             Board copyBoard = this.copyBoard(board);
             copyBoard.placePiece(move.getRow(), move.getCol(), currentColor);
 
-            Move oppBestMove = this.getBestMove(copyBoard, intelligenceLevel-1, opponentInt);
-            int moveValue = - oppBestMove.getValue();
+            Move oppBestMove = this.getBestMove(copyBoard, intelligenceLevel-1, opponentInt, -beta, -alpha);
+            int moveValue = -oppBestMove.getValue();
 
             if (moveValue > bestMove.getValue()) {
                 bestMove = new Move(move.getRow(), move.getCol(), moveValue);
             }
+
+            alpha = Math.max(alpha, moveValue);
+            if (alpha >= beta) break; // prune remaining moves
         }
         return bestMove;
     }
 
 
     /**
-     * Copy board for the sake of testing moves when there's more than one step thinking ahead
-     * @param board fake board
-     * @return a board
+     * Copy board for AI to test potential moves
      */
     private Board copyBoard(Board board) {
         Pane copyPane = new Pane();
@@ -116,9 +112,6 @@ public class ComputerPlayer implements Player {
 
     /**
      * Gets the valid moves the computer could execute and stores it in a list
-     * @param board the board the moves would be happening on
-     * @param playerColor player doing the moves
-     * @return the possible moves
      */
     private ArrayList<Move> getValidMoves(Board board, int playerColor) {
         ArrayList<Move> possibleMoves = new ArrayList<>();
@@ -132,14 +125,11 @@ public class ComputerPlayer implements Player {
                 }
             }
         }
-
         return possibleMoves;
     }
 
     /**
-     * game over when nobody can make a move
-     * @param board on the game board
-     * @return true when no moves can happen
+     * Game over when neither player can make a move
      */
     private boolean gameOver(Board board) {
         boolean whiteMoveExists = false;
@@ -155,14 +145,13 @@ public class ComputerPlayer implements Player {
     }
 
     /**
-     * Calculates the math behind each turn the AI is calculating. Adds up the pieces and flipped
-     * pieces to get a value for a move.
-     * @param board on the game board
-     * @param colorInt the number of the player's color white = 0,black = 1
-     * @return score
+     * Evaluates the value of moves using heuristics (board weights, number of pieces, and available
+     * moves)
      */
     public int boardEval(Board board, int colorInt) {
         Color playerColor = this.numToColor(colorInt);
+        int opponentInt = (colorInt == Constants.BLACK) ? Constants.WHITE : Constants.BLACK;
+        Color opponentColor = this.numToColor(opponentInt);
         int scoreSum = 0;
 
         for (int r = 0; r < Constants.NUM_BOARD_SQUARES; r++) {
@@ -175,13 +164,21 @@ public class ComputerPlayer implements Player {
                 }
             }
         }
+
+
+        // Considers # of pieces after from a move
+        int pieceDiff = board.countScore(playerColor) - board.countScore(opponentColor);
+        scoreSum += pieceDiff * 5;
+
+        // Mobility (difference in # of valid moves between the players)
+        int mobility = getValidMoves(board, colorInt).size() - getValidMoves(board, opponentInt).size();
+        scoreSum += mobility * 3;
+
         return scoreSum;
     }
 
     /**
-     * turns a number value (0 or 1) into colors (white/black)
-     * @param
-     * @return
+     * Converts number value (0/1) into colors (white/black)
      */
     private Color numToColor(int color) {
         return (color == Constants.BLACK) ? Color.BLACK : Color.WHITE;
